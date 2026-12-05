@@ -9,7 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     SECRET_KEY=change-me
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install -i https://pypi-mirror.gitverse.ru/simple --trusted-host pypi-mirror.gitverse.ru --default-timeout=1000 --no-cache-dir -r requirements.txt
 
 COPY app ./app
 
